@@ -1,0 +1,390 @@
+/* ===== GLOBAL RESET ===== */
+/* This removes default browser spacing (margin/padding) so every browser starts consistent.
+   box-sizing: border-box ensures padding and borders don’t increase element size unexpectedly.
+   font-family sets Inter as the default font across the entire website. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+
+/* ===== BODY STYLING ===== */
+/* This defines the base look of the website:
+   - dark background for modern UI style
+   - light text for contrast and readability */
+body {
+  background: #020617;
+  color: #e2e8f0;
+}
+
+
+/* ===== HEADER / NAVBAR ===== */
+/* Flexbox is used to place logo on the left and navigation on the right.
+   position: sticky keeps navbar visible when scrolling down.
+   backdrop-filter creates a "glass blur" effect behind the navbar. */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  position: sticky;
+  top: 0;
+
+  /* Creates frosted glass effect over scrolling content */
+  backdrop-filter: blur(10px);
+  background: rgba(2, 6, 23, 0.7);
+}
+
+
+/* ===== LOGO ===== */
+/* Gradient text effect is used instead of solid color to make branding stand out.
+   - background-clip: text applies gradient only to text
+   - text-fill-color transparent allows gradient to show through */
+.logo {
+  font-weight: 800;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* ===== NAVIGATION LINKS ===== */
+/* Links are spaced out using margin-left.
+   transition makes hover effect smooth instead of instant.
+   color is muted by default to reduce visual noise. */
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #cbd5f5;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+/* On hover, links become brighter to show interactivity */
+nav a:hover {
+  color: #38bdf8;
+}
+
+
+/* ===== HERO SECTION ===== */
+/* This is the main landing area of the page.
+   Flexbox centers everything vertically and horizontally. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px 80px;
+}
+
+
+/* ===== HERO TITLE ===== */
+/* Large bold text to grab attention.
+   Gradient text makes it feel modern and premium. */
+.hero h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  max-width: 800px;
+
+  background: linear-gradient(90deg, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* Hero description text */
+.hero p {
+  margin-top: 20px;
+  max-width: 600px;
+  color: #94a3b8; /* softer grey to reduce contrast and improve readability */
+}
+
+
+/* Container holding hero buttons */
+.hero-buttons {
+  margin-top: 30px;
+}
+
+
+/* ===== BUTTON SYSTEM (BASE STYLE) ===== */
+/* This is the default button design used across the site.
+   It uses gradients, rounded corners, and hover animation for modern feel. */
+.btn {
+  padding: 14px 32px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: white;
+}
+
+/* Hover effect gives “lift” feeling using translateY and glow shadow */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(56, 189, 248, 0.3);
+}
+
+
+/* PRIMARY BUTTON */
+/* Used for main actions like "Download" or "Get Started" */
+.btn-primary {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+}
+
+
+/* SECONDARY BUTTON */
+/* Used for less important actions (like "About") */
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #cbd5f5;
+}
+
+/* Secondary hover adds background so it feels clickable */
+.btn-secondary:hover {
+  background: #1e293b;
+}
+
+
+/* ===== GLASS EFFECT BOX ===== */
+/* This creates a frosted glass panel effect using transparency + blur.
+   Often used for modern UI cards or highlight sections. */
+.glass {
+  margin-top: 60px;
+  padding: 30px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 800px;
+}
+
+
+/* ===== FEATURES SECTION ===== */
+/* Adds spacing around feature section so it doesn’t feel cramped */
+.features {
+  padding: 80px 8%;
+}
+
+
+/* Section heading styling */
+.features h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+}
+
+
+/* ===== GRID LAYOUT ===== */
+/* Automatically adjusts number of columns based on screen size */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+
+/* ===== FEATURE CARDS ===== */
+/* Each card is a container for a feature */
+.card {
+  padding: 35px;
+  border-radius: 18px;
+
+  background: linear-gradient(145deg, #020617, #0f172a);
+  border: 1px solid #1e293b;
+
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Decorative glow effect inside card */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.15), transparent 60%);
+
+  top: -50%;
+  left: -50%;
+}
+
+
+/* Hover lifts card upward to create depth */
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #38bdf8;
+}
+
+
+/* Feature title */
+.card h3 {
+  margin-bottom: 10px;
+  color: #38bdf8;
+}
+
+
+/* Feature description text */
+.card p {
+  color: #94a3b8;
+}
+
+
+/* ===== CONTACT LAYOUT ===== */
+/* Splits page into two columns: info + form */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding: 60px 8%;
+}
+
+
+/* LEFT SIDE INFO COLUMN */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+
+/* Small info boxes (email, status, support) */
+.info-box {
+  padding: 20px;
+  border-radius: 14px;
+
+  background: linear-gradient(145deg, #020617, #0f172a);
+  border: 1px solid #1e293b;
+}
+
+
+/* Highlighted titles inside info boxes */
+.info-box h3 {
+  margin-bottom: 5px;
+  color: #38bdf8;
+}
+
+
+/* Supporting text inside info boxes */
+.info-box p {
+  color: #94a3b8;
+}
+
+
+/* ===== FORM BOX ===== */
+/* Container for input fields and button */
+.form-box {
+  padding: 30px;
+  border-radius: 18px;
+
+  background: linear-gradient(145deg, #020617, #0f172a);
+  border: 1px solid #1e293b;
+}
+
+
+/* Form heading */
+.form-box h2 {
+  margin-bottom: 20px;
+}
+
+
+/* Input fields and textarea styling */
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+
+  border-radius: 10px;
+  border: 1px solid #1e293b;
+
+  background: #020617;
+  color: white;
+  outline: none;
+}
+
+/* Focus effect shows user which field is active */
+input:focus, textarea:focus {
+  border-color: #38bdf8;
+}
+
+
+/* Submit button styling */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: white;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Button hover interaction feedback */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
+}
+
+
+/* ===== CTA SECTION ===== */
+/* Centered call-to-action encouraging user engagement */
+.cta {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+
+/* CTA headline */
+.cta h2 {
+  font-size: 2.5rem;
+}
+
+
+/* CTA supporting text */
+.cta p {
+  margin: 20px auto;
+  max-width: 600px;
+  color: #94a3b8;
+}
+
+
+/* ===== FOOTER ===== */
+/* Simple footer with subtle border for separation */
+footer {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+  border-top: 1px solid #1e293b;
+}
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Adjust layout for tablets and smaller screens */
+@media(max-width: 900px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Adjust hero text size for mobile */
+@media(max-width: 768px) {
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+}

@@ -1,0 +1,118 @@
+<!-- CONTACT PAGE PURPOSE:
+     This page allows users to communicate with the website owner.
+     It typically includes both information + a form. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Makes page responsive on all screen sizes -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Study Go - Contact</title>
+
+  <!-- External font for consistent design -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+  <!-- HEADER: same across all pages for consistency -->
+  <header>
+    <div class="logo">Study Go</div>
+
+    <!-- Navigation ensures users can move between pages -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- HERO: introduces the purpose of this page -->
+  <section class="hero">
+    <h1>Get in touch</h1>
+
+    <!-- Encourages users to contact rather than just browse -->
+     <p>We would love to hear your feedback and thoughts.</p>
+     <p>   </p>
+    <p>Join us early for the free student benefits.</p>
+  </section>
+
+
+  <!-- MAIN CONTACT SECTION -->
+  <!-- 
+    Split layout:
+    LEFT = information
+    RIGHT = form
+    This helps users quickly understand options + take action.
+  -->
+  <section class="contact-container">
+
+    <!-- ================= LEFT SIDE INFORMATION ================= -->
+    <div class="contact-info">
+
+      <!-- Email contact method -->
+      <div class="info-box">
+        <h3>📧 Email</h3>
+        <p>support@studygo.com</p>
+      </div>
+
+      <!-- Response time expectation -->
+      <div class="info-box">
+        <h3>💬 Support</h3>
+        <p>We usually reply within 24 hours.</p>
+      </div>
+
+      <!-- System status indicator -->
+      <div class="info-box">
+        <h3>🌍 STATUS</h3>
+        <p>Online — available</p>
+      </div>
+
+    </div>
+
+
+    <!-- ================= RIGHT SIDE FORM ================= -->
+    <div class="form-box">
+
+      <h2>Send a message</h2>
+
+      <!-- 
+        Form element:
+        Collects user input and sends it somewhere (backend or email service).
+        Right now it has no action attribute, so it won’t submit anywhere yet.
+      -->
+      <form>
+
+        <!-- Name input: helps identify sender -->
+        <input type="text" placeholder="Your Name" required>
+
+        <!-- Email input: needed to reply -->
+        <input type="email" placeholder="Your Email" required>
+
+        <!-- Message box: main user communication -->
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+
+        <!-- Submit button sends form data -->
+        <button type="submit">Send Message</button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+    <p>© 2026 Study Go</p>
+  </footer>
+
+</body>
+</html>
